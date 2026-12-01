@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://github.com/Luca388"><img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Luca388&layout=compact&langs_count=8&theme=transparent&hide_border=true&card_width=320" /></a>
+<a href="https://github.com/Luca388"><img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Luca388&layout=compact&langs_count=8&theme=transparent&hide_border=true&card_width=320" /></a>
 <a href="https://solved.ac/profile/ain388"><img height="170" src="http://mazassumnida.wtf/api/v2/generate_badge?boj=ain388" /></a>
 
 <br/><br/>
