@@ -46,6 +46,9 @@ def collect():
         page += 1
 
     commits = get(f"/search/commits?q=author:{USER}&per_page=1")["total_count"]
+    since = (datetime.now(timezone.utc) - timedelta(days=365)).strftime("%Y-%m-%d")
+    commits_year = get(f"/search/commits?q=author:{USER}+author-date:>={since}&per_page=1")["total_count"]
+    reviews = count(f"type:pr+reviewed-by:{USER}+-author:{USER}")
     prs = count(f"author:{USER}+type:pr")
     merged = count(f"author:{USER}+type:pr+is:merged")
     issues = count(f"author:{USER}+type:issue")
@@ -65,12 +68,37 @@ def collect():
         "name": user.get("name") or USER,
         "stars": stars,
         "commits": commits,
+        "commits_year": commits_year,
+        "reviews": reviews,
         "prs": prs,
         "merged": merged,
         "issues": issues,
         "contributed": len(external),
         "followers": user["followers"],
     }
+
+
+def calculate_rank(d):
+    """github-readme-stats의 calculateRank와 같은 계산 (기본 설정: 최근 1년 커밋 기준)."""
+    def exp_cdf(x):
+        return 1 - 2 ** -x
+
+    def log_normal_cdf(x):
+        return x / (1 + x)
+
+    parts = [
+        (2, exp_cdf(d["commits_year"] / 250)),
+        (3, exp_cdf(d["prs"] / 50)),
+        (1, exp_cdf(d["issues"] / 25)),
+        (1, exp_cdf(d["reviews"] / 2)),
+        (4, log_normal_cdf(d["stars"] / 50)),
+        (1, log_normal_cdf(d["followers"] / 10)),
+    ]
+    rank = 1 - sum(w * v for w, v in parts) / sum(w for w, _ in parts)
+    thresholds = [1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100]
+    levels = ["S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C"]
+    level = next(l for t, l in zip(thresholds, levels) if rank * 100 <= t)
+    return level, rank * 100
 
 
 def fmt(n):
@@ -114,7 +142,8 @@ def render(d):
             f'<text x="200" y="0" class="value">{fmt(value)}</text></g>'
         )
 
-    rate = d["merged"] / d["prs"] if d["prs"] else 0
+    level, percentile = calculate_rank(d)
+    rate = (100 - percentile) / 100
     r = 46
     circ = 2 * math.pi * r
     dash = circ * rate
@@ -126,7 +155,7 @@ def render(d):
     .title {{ font: 600 18px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {title_c}; }}
     .label {{ font: 600 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {text_c}; }}
     .value {{ font: 700 14px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {value_c}; }}
-    .rate {{ font: 800 24px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {value_c}; }}
+    .rate {{ font: 800 30px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {value_c}; }}
     .cap {{ font: 600 11px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: {text_c}; }}
     .foot {{ font: 400 10px 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; fill: #6b6a80; }}
     .row {{ opacity: 0; animation: fade .4s ease-in-out forwards; }}
@@ -140,8 +169,7 @@ def render(d):
   <g transform="translate(395,118)">
     <circle r="{r}" fill="none" stroke="{ring_bg}" stroke-width="7"/>
     <circle class="ring" r="{r}" fill="none" stroke="{title_c}" stroke-width="7" stroke-linecap="round" transform="rotate(-90)"/>
-    <text y="6" text-anchor="middle" class="rate">{round(rate * 100)}%</text>
-    <text y="{r + 24}" text-anchor="middle" class="cap">PR merge rate</text>
+    <text y="10" text-anchor="middle" class="rate">{level}</text>
   </g>
   <text x="470" y="228" text-anchor="end" class="foot">updated {kst}</text>
 </svg>
@@ -150,7 +178,7 @@ def render(d):
 
 def main():
     if "--sample" in sys.argv:
-        data = {"name": "LUCA388", "stars": 12, "commits": 842, "prs": 21, "merged": 17,
+        data = {"name": "LUCA388", "stars": 12, "commits": 842, "prs": 21, "merged": 17, "commits_year": 300, "reviews": 0,
                 "issues": 6, "contributed": 2, "followers": 9}
     else:
         try:
