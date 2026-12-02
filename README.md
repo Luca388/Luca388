@@ -16,7 +16,6 @@ Here are some ideas to get you started:
 -->
 <div align="center">
 <img src="./profile/stats.svg"/> <br/>
-<img src="./profile/top-langs.svg"/> <br/>
 
 <a href="https://solved.ac/profile/ain388">
   <img src="http://mazassumnida.wtf/api/v2/generate_badge?boj=ain388">
