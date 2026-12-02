@@ -6,26 +6,22 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/grs.yml]
+    paths:
+      - .github/workflows/grs.yml
+      - scripts/stats_card.py
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: read
-      pull-requests: read
-      discussions: read
     steps:
       - uses: actions/checkout@v4
 
       - name: Generate stats card
-        uses: readme-tools/github-readme-stats-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=radical
-          path: profile/stats.svg
-          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/stats_card.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit card
         run: |
