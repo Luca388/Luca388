@@ -19,5 +19,5 @@
     <circle class="ring" r="46" fill="none" stroke="#fe428e" stroke-width="7" stroke-linecap="round" transform="rotate(-90)"/>
     <text y="10" text-anchor="middle" class="rate">C+</text>
   </g>
-  <text x="470" y="228" text-anchor="end" class="foot">updated 2026.12.10</text>
+  <text x="470" y="228" text-anchor="end" class="foot">updated 2026.12.11</text>
 </svg>
