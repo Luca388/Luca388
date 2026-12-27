@@ -19,7 +19,7 @@ Here are some ideas to get you started:
 <h3>💻 GitHub & Algorithm</h3>
 
 <img src="./profile/stats.svg" height="190" alt="GitHub Stats" />
-<a href="https://solved.ac/profile/ain388"><img src="http://mazassumnida.wtf/api/v2/generate_badge?boj=ain388" height="190" alt="solved.ac Tier" /></a>
+<a href="https://solved.ac/profile/ain388"><img src="http://mazassumnida.wtf/api/v2/generate_badge?boj=ain388" width="391" alt="solved.ac Tier" /></a>
 
 <h3>🛡️ Security</h3>
 
