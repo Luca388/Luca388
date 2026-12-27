@@ -21,6 +21,13 @@ Here are some ideas to get you started:
   <img src="http://mazassumnida.wtf/api/v2/generate_badge?boj=ain388">
 </a>
 <br/>
+<a href="https://dreamhack.io/users/37469">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://dreamhack-readme-stats.vercel.app/api/stats?username=inca&theme=dark" />
+    <img src="https://dreamhack-readme-stats.vercel.app/api/stats?username=inca&theme=light" alt="Dreamhack Stats" />
+  </picture>
+</a>
+<br/>
 <a href="https://luca388.github.io/">
   <img src="https://img.shields.io/badge/Blog-luca388.github.io-222222?style=for-the-badge&logo=githubpages&logoColor=white">
 </a>
